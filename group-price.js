@@ -1,0 +1,1 @@
+const groupPrice = (str) => [...str.matchAll(/[a-z$]+(\d+)\.(\d+)/gi)].map(v => [v[0], v[1], v[2]]);
