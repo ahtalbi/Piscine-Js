@@ -1,0 +1,1 @@
+const ionOut = (str) => str.match(/\b.+t(?=ion).+\b/g);
