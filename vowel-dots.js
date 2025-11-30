@@ -1,1 +1,2 @@
-const vowelDots = (str) => str.replaceAll(/[aeiou]/g, char => char+".");
+const vowels = /[aeiuo]/g;
+const vowelDots = (str) => str.replaceAll(vowels, char => char+".");
