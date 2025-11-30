@@ -1,1 +1,1 @@
-const letterSpaceNumber = (str) => (str.match(/\w\s\d(?=[^\d\w])/g) || []);
+const letterSpaceNumber = (str) => (str.match(/\w\s\d(?=[^\d\w]|\b)/g) || []);
