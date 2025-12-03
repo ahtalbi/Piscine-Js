@@ -7,7 +7,7 @@ const isValid = (date) => {
     }
     return false;
 };
-const isAfter  = (date1, date2) => date1 instanceof Date && date2 instanceof Date && date1.getTime() > date2.getTime();
-const isBefore = (date1, date2) => date1 instanceof Date && date2 instanceof Date && date2.getTime() > date1.getTime();
+const isAfter  = (date1, date2) => isValid(date1) && isValid(date2) && date1.getTime() > date2.getTime();
+const isBefore = (date1, date2) => isValid(date1) && isValid(date2) && date2.getTime() > date1.getTime();
 const isFuture = (date) => isValid(date) && new Date(date).getTime() > Date.now();
 const isPast   = (date) => isValid(date) && new Date(date).getTime() < Date.now();
