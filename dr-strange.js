@@ -17,7 +17,7 @@ const newWeek = [
 
 function addWeek(date) {
     date = new Date(date);
-    nd = new Date(date).setUTCDate(1);
+    let nd = new Date(date).setUTCDate(1);
     nd = (Math.abs(nd)-Math.abs(date)) / 1000 / 60 / 60 / 24;
     return newWeek[nd];
 }
