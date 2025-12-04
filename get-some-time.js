@@ -24,10 +24,6 @@ function firstDayWeek(week, year) {
     }
     const d = String(date.getUTCDate()).padStart(2, '0');
     const m = String(date.getUTCMonth() + 1).padStart(2, '0');
-    const y = date.getUTCFullYear();
+    const y = String(date.getUTCFullYear()).padStart(4, '0');
     return `${d}-${m}-${y}`;
 }
-
-console.log(firstDayWeek(1, '1000'));
-
-console.log(firstDayWeek(52, '1000'));
