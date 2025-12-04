@@ -9,11 +9,17 @@ function firstDayWeek(week, year) {
     let cd = date.getUTCDay();
     while (cd !== 1) {
         if (cd === 0) {
-            date.setUTCDate(date.getUTCDate() + 1);
+            let plus = new Date(date);
+            plus.setUTCDate(plus.getUTCDate() + 1);
+            if (date.getUTCFullYear() !== plus.getUTCFullYear()) break
+            date.setUTCDate(plus.getUTCDate());
             cd = date.getUTCDay();
             continue;
         }
-        date.setUTCDate(date.getUTCDate() - 1);
+        let minus = new Date(date);
+        minus.setUTCDate(minus.getUTCDate() - 1);
+        if (date.getUTCFullYear() !== minus.getUTCFullYear()) break
+        date.setUTCDate(minus.getUTCDate());
         cd = date.getUTCDay();
     }
     const d = String(date.getUTCDate()).padStart(2, '0');
@@ -22,5 +28,6 @@ function firstDayWeek(week, year) {
     return `${d}-${m}-${y}`;
 }
 
+console.log(firstDayWeek(1, '1000'));
 
 console.log(firstDayWeek(52, '1000'));
