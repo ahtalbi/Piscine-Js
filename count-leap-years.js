@@ -20,16 +20,11 @@ const isLeapYear = (date) => {
     return false;
 };
 
-
 function countLeapYears(date) {
-    date = (date instanceof Date ? date : new Date(date));
-    let year = date.getUTCFullYear();
-    let tmp = new Date(date); 
-    let res = 0;
-
-    for (let i = 1; i <= year; i++) {
-        tmp.setUTCFullYear(i);
-        if (isLeapYear(tmp)) res++;
-    }
-    return res;
+  const y = (date instanceof Date ? date : new Date(date)).getUTCFullYear();
+  let res = 0;
+  for (let i = 1; i < y; i++) {
+    if (isLeapYear(new Date(Date.UTC(i, 0, 1)))) res++;
+  }
+  return res;
 }
