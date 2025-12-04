@@ -6,5 +6,8 @@ function firstDayWeek(week, year) {
         date = new Date(date.getTime() + weekMs)
         cw++;
     }
-    return `${date.getUTCDate()}-${date.getUTCMonth()+1}-${date.getUTCFullYear()}`;
+    const d = String(date.getUTCDate()).padStart(2, '0');
+    const m = String(date.getUTCMonth() + 1).padStart(2, '0');
+    const y = date.getUTCFullYear();
+    return `${dd}-${mm}-${yyyy}`;
 }
