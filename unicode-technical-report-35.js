@@ -1,8 +1,8 @@
 function format(date, pattern) {
     const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
     const weekdays = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-    return pattern.replace(/yyyy/g, Math.abs(date.getFullYear()))
-        .replace(/y/g, Math.abs(date.getFullYear()))
+    return pattern.replace(/yyyy/g, String(Math.abs(date.getFullYear())).padStart(4, '0'))
+        .replace(/y/g, String(Math.abs(date.getFullYear())))
         .replace(/MMM/g, months[date.getMonth()])
         .replace(/MM/g, String(date.getMonth() + 1).padStart(2, '0'))
         .replace(/M/g, date.getMonth() + 1)
