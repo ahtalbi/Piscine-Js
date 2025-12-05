@@ -9,8 +9,9 @@ function map(arr, fn) {
 function flatMap(arr, fn) {
     const result = [];
     for (let i = 0; i < arr.length; i++) {
-        if (Array.isArray(fn(arr[i]))) result.push(...fn(arr[i]))
-        else result.push(fn(arr[i]))
+        const mapped = fn(arr[i]);
+        if (Array.isArray(mapped)) result.push(...mapped);
+        else result.push(mapped);
     }
     return result;
 }
