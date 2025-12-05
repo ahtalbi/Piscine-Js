@@ -1,7 +1,7 @@
 function map(arr, fn) {
     const result = [];
     for (let i = 0; i < arr.length; i++) {
-        result.push(fn(arr[i]));
+        result.push(fn(arr[i], i , arr));
     }
     return result;
 }
@@ -9,7 +9,7 @@ function map(arr, fn) {
 function flatMap(arr, fn) {
     const result = [];
     for (let i = 0; i < arr.length; i++) {
-        const mapped = fn(arr[i]);
+        const mapped = fn(arr[i], i , arr);
         if (Array.isArray(mapped)) result.push(...mapped);
         else result.push(mapped);
     }
