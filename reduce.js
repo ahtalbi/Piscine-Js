@@ -2,7 +2,7 @@ function reduce(arr, fn) {
     const n = arr.length;
     if (n < 1) throw "error";
     let res;
-    for (let i = 0; i < n; i++) res += fn(arr[i], i, arr);
+    for (let i = 0; i < n; i++) {console.log(res, arr[i]);res += fn(arr[i], i, arr)};
     return res;
 }
 
