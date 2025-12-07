@@ -7,7 +7,7 @@ export function generateLetters() {
         let div = document.createElement("div");
         div.textContent = letters[Math.floor(Math.random() * 26)];
         div.style.fontSize = `${fz}px`;
-        div.style.fontWeight = fw;
+        div.style.fontWeight = `${fw}`;
         document.body.appendChild(div);
         fz++;
     }
