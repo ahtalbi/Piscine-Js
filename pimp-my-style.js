@@ -1,0 +1,16 @@
+import {styles} from "./pimp-my-style.data.js"
+
+let i = 0, going = true;
+export function pimp() {
+    console.log(i);
+    
+    if (going) {
+        document.querySelector("button").classList.add(styles[i]);
+        if (i+1 < styles.length) i++;
+        else going = false;
+    } else {
+        document.querySelector("button").classList.remove(styles[i]);
+        if (i-1 >= 0) i--;
+        else going = true;
+    }
+}
