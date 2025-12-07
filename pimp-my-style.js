@@ -14,9 +14,8 @@ export function pimp() {
     } else {
         i--;
         btn.classList.remove(styles[i])
-        if (i < 0) {
+        if (i === 0) {
             btn.classList.toggle("unpimp");
-            i=0;
             adding = true;
         }
     }
