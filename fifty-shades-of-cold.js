@@ -10,17 +10,18 @@ export function generateClasses() {
 
 export function generateColdShades() {
     for (let v of colors) {
-        let div = document.createElement("div");
-        div.classList.add(v);
-        div.textContent = v;
-        document.body.appendChild(div);
+        if (/aqua|blue|turquoise|green|cyan|navy|purple/.test(v)) {
+            let div = document.createElement("div");
+            div.classList.add(v);
+            div.textContent = v;
+            document.body.appendChild(div);
+        }
     }
 }
 
 export function choseShade(c) {
     const divs = document.querySelectorAll("div");
     divs.forEach(div => {
-        div.classList.forEach(f => div.classList.remove(f));
-        div.classList.add(c)
+        div.className = c;
     })
 }
