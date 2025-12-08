@@ -7,11 +7,9 @@ export function createCircle() {
         div.style.position = "absolute";
 
         document.body.append(div);
-        
-        const rect = div.getBoundingClientRect();
 
-        div.style.left = e.clientX - (rect.width / 2) + "px";
-        div.style.top = e.clientY - (rect.height / 2) + "px";
+        div.style.left = `${e.clientX - 25}px`;
+        div.style.top = `${e.clientY - 25}px`;
 
         const circleRect = div.getBoundingClientRect();
         const boxRect = document.querySelector(".box").getBoundingClientRect();
