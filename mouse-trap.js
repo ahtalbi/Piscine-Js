@@ -5,18 +5,20 @@ export function createCircle() {
         const div = document.createElement("div");
         div.className = "circle";
         div.style.position = "absolute";
-        div.style.transform = "translate(-50%, -50%)";
-        div.style.left = e.clientX + "px";
-        div.style.top = e.clientY + "px";
+
+        const rect = div.getBoundingClientRect();
+
+        div.style.left = e.clientX - (rect.width / 2) + "px";
+        div.style.top = e.clientY - (rect.height / 2) + "px";
 
         document.body.append(div);
 
         const circleRect = div.getBoundingClientRect();
         const boxRect = document.querySelector(".box").getBoundingClientRect();
         inside =
-            circleRect.left   >= boxRect.left &&
-            circleRect.right  <= boxRect.right &&
-            circleRect.top    >= boxRect.top &&
+            circleRect.left >= boxRect.left &&
+            circleRect.right <= boxRect.right &&
+            circleRect.top >= boxRect.top &&
             circleRect.bottom <= boxRect.bottom;
 
         div.style.backgroundColor = inside ? "var(--purple)" : "white";
