@@ -34,8 +34,8 @@ export function moveCircle() {
 
         if (!inside) {
             circle.style.position = "absolute";
-            circle.style.left = e.clientX + "px";
-            circle.style.top = e.clientY + "px";
+            circle.style.left = `${e.clientX - 25}px`;
+            circle.style.top = `${e.clientY - 25}px`;
             if (circleRect.left >= boxRect.left && circleRect.right <= boxRect.right && circleRect.top >= boxRect.top && circleRect.bottom <= boxRect.bottom) {
                 circle.style.backgroundColor = "var(--purple)";
                 inside = true;
