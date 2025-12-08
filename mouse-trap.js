@@ -1,17 +1,25 @@
 let inside = false;
 
-
 export function createCircle() {
     document.addEventListener("mousedown", (e) => {
         const div = document.createElement("div");
         div.className = "circle";
-        div.style.backgroundColor = inside ? "var(--purple)" : "white";
         div.style.position = "absolute";
         div.style.transform = "translate(-50%, -50%)";
         div.style.left = e.clientX + "px";
         div.style.top = e.clientY + "px";
+
         document.body.append(div);
-        inside = false;
+
+        const circleRect = div.getBoundingClientRect();
+        const boxRect = document.querySelector(".box").getBoundingClientRect();
+        inside =
+            circleRect.left   >= boxRect.left &&
+            circleRect.right  <= boxRect.right &&
+            circleRect.top    >= boxRect.top &&
+            circleRect.bottom <= boxRect.bottom;
+
+        div.style.backgroundColor = inside ? "var(--purple)" : "white";
     });
 }
 
@@ -24,7 +32,6 @@ export function moveCircle() {
         const circleRect = circle.getBoundingClientRect();
         const boxRect = box.getBoundingClientRect();
 
-        if (!circle) return;
         if (!inside) {
             circle.style.position = "absolute";
             circle.style.left = e.clientX + "px";
@@ -34,8 +41,13 @@ export function moveCircle() {
                 inside = true;
             }
         } else {
-            if (e.clientX > (boxRect.left + circleRect.width / 2) && e.clientX < (boxRect.right - circleRect.width / 2)) circle.style.left = e.clientX + "px";
-            if (e.clientY > (boxRect.top + circleRect.height / 2) && e.clientY < (boxRect.bottom - circleRect.height / 2)) circle.style.top = e.clientY + "px";
+            if (e.clientX < boxRect.left + circleRect.width / 2) circle.style.left = boxRect.left + circleRect.width / 2 + "px";
+            else if (e.clientX > boxRect.right - circleRect.width / 2) circle.style.left = boxRect.right - circleRect.width / 2 + "px";
+            else circle.style.left = e.clientX + "px";
+
+            if (e.clientY < boxRect.top + circleRect.height / 2) circle.style.top = boxRect.top + circleRect.height / 2 + "px";
+            else if (e.clientY > boxRect.bottom - circleRect.height / 2) circle.style.top = boxRect.bottom - circleRect.height / 2 + "px";
+            else circle.style.top = e.clientY + "px";
         }
     });
 }
