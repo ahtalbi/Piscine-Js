@@ -19,7 +19,7 @@ export function createCircle() {
                 circleRect.right <= boxRect.right &&
                 circleRect.top >= boxRect.top &&
                 circleRect.bottom <= boxRect.bottom;
-
+            
             if (inside) {
                 div.style.backgroundColor = "var(--purple)";
             }
