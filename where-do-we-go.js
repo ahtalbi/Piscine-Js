@@ -17,7 +17,7 @@ export function explore() {
     for (let i = 0; i < sorted.length; i++) {
         for (let j = i+1; j < sorted.length; j++) {
             if (dtD(sorted[i].coordinates) < dtD(sorted[j].coordinates)) {
-                [sorted[i], sorted[j]] = [sorted[i], sorted[j]];
+                [sorted[i], sorted[j]] = [sorted[j], sorted[i]];
             }
         }
     }
