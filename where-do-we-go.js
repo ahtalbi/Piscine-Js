@@ -62,10 +62,9 @@ export function explore() {
             if (r.top <= mid && r.bottom >= mid) curr = s.dataset;
         });
 
-        const coordText = curr.coordinates;
-        loc.textContent = `${curr.name}\n${coordText}`;
+        loc.textContent = `${curr.name}\n${curr.coordinates}`;
         loc.style.color = curr.color;
-        loc.href = `https://www.google.com/maps?q=${coordText.split(' ').map(encodeURIComponent).join('+')}`;
+        loc.href = `https://www.google.com/maps/place/${curr.coordinates}`;
         compass.textContent = window.scrollY > lastY ? "S" : "N";
         lastY = window.scrollY;
     }
