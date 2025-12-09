@@ -12,8 +12,8 @@ function pick(obj, str) {
 function omit(obj, str) {
     if (typeof str === "string") str = [str];
     const res = {};
-    for (const key of obj) {
-        if (!str.includes(key)) {
+    for (const key of str) {
+        if (!(key in obj)) {
             res[key] = obj[key];
         }
     }
