@@ -5,7 +5,7 @@ export function createCircle() {
         inside = false;
         const div = document.createElement("div");
         div.className = "circle";
-        div.style.backgroundColor = "white";
+        div.style.background = "white";
         document.body.append(div);
 
         div.style.left = `${e.clientX - 25}px`;
@@ -22,7 +22,7 @@ export function createCircle() {
                 circleRect.bottom <= boxRect.bottom;
             
             if (inside) {
-                div.style.backgroundColor = "var(--purple)";
+                div.style.background = "var(--purple)";
             }
         }
     });
@@ -45,7 +45,7 @@ export function moveCircle() {
                 circleRect.right <= boxRect.right &&
                 circleRect.top >= boxRect.top &&
                 circleRect.bottom <= boxRect.bottom) {
-                circle.style.backgroundColor = "var(--purple)";
+                circle.style.background = "var(--purple)";
                 inside = true;
             }
         } else {
