@@ -54,17 +54,18 @@ export function explore() {
 
     let lastY = window.scrollY;
     function update() {
-        const mid = window.innerHeight/2;
+        const mid = window.innerHeight / 2;
         let curr = sorted[0];
 
         document.querySelectorAll("section").forEach(s => {
             const r = s.getBoundingClientRect();
-            if(r.top <= mid && r.bottom >= mid) curr = s.dataset;
+            if (r.top <= mid && r.bottom >= mid) curr = s.dataset;
         });
 
-        loc.textContent = `${curr.name}\n${curr.coordinates}`;
+        const coordText = curr.coordinates;
+        loc.textContent = `${curr.name}\n${coordText}`;
         loc.style.color = curr.color;
-        loc.href = `https://www.google.com/maps?q=${encodeURIComponent(curr.coordinates)}`;
+        loc.href = `https://www.google.com/maps?q=${coordText.split(' ').map(encodeURIComponent).join('+')}`;
         compass.textContent = window.scrollY > lastY ? "S" : "N";
         lastY = window.scrollY;
     }
