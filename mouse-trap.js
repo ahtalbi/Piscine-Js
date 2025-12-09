@@ -16,10 +16,10 @@ export function createCircle() {
 
         if (boxRect) {
             inside =
-                circleRect.left >= boxRect.left &&
-                circleRect.right <= boxRect.right &&
-                circleRect.top >= boxRect.top &&
-                circleRect.bottom <= boxRect.bottom;
+                circleRect.left > boxRect.left &&
+                circleRect.right < boxRect.right &&
+                circleRect.top > boxRect.top &&
+                circleRect.bottom < boxRect.bottom;
             
             if (inside) {
                 div.style.background = "var(--purple)";
@@ -41,10 +41,10 @@ export function moveCircle() {
             const circleRect = circle.getBoundingClientRect();
             const boxRect = box.getBoundingClientRect();
 
-            if (circleRect.left >= boxRect.left &&
-                circleRect.right <= boxRect.right &&
-                circleRect.top >= boxRect.top &&
-                circleRect.bottom <= boxRect.bottom) {
+            if (circleRect.left > boxRect.left &&
+                circleRect.right < boxRect.right &&
+                circleRect.top > boxRect.top &&
+                circleRect.bottom < boxRect.bottom) {
                 circle.style.background = "var(--purple)";
                 inside = true;
             }
