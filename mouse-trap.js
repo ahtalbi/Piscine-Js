@@ -5,6 +5,7 @@ export function createCircle() {
         inside = false;
         const div = document.createElement("div");
         div.className = "circle";
+        div.style.backgroundColor = "white";
 
         div.style.left = `${e.clientX - 25}px`;
         div.style.top = `${e.clientY - 25}px`;
@@ -18,14 +19,10 @@ export function createCircle() {
                 circleRect.right <= boxRect.right &&
                 circleRect.top >= boxRect.top &&
                 circleRect.bottom <= boxRect.bottom;
-            
+
             if (inside) {
                 div.style.backgroundColor = "var(--purple)";
-            } else {
-                div.style.backgroundColor = "white";
             }
-        } else {
-            div.style.backgroundColor = "white";
         }
         document.body.append(div);
     });
