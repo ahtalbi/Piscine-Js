@@ -14,10 +14,10 @@ function dtD(dms) {
 
 export function explore() {
     const sorted = [...places];
-    for (let i = 0; i < sorted.length - 1; i++) {
-        for (let j = 0; j < sorted.length - 1 - i; j++) {
-            if (dtD(sorted[j].coordinates) < dtD(sorted[j + 1].coordinates)) {
-                [sorted[j], sorted[j + 1]] = [sorted[j + 1], sorted[j]];
+    for (let i = 0; i < sorted.length; i++) {
+        for (let j = i+1; j < sorted.length; j++) {
+            if (dtD(sorted[i].coordinates) < dtD(sorted[j].coordinates)) {
+                [sorted[i], sorted[j]] = [sorted[i], sorted[j]];
             }
         }
     }
