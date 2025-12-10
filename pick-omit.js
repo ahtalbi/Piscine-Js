@@ -2,8 +2,8 @@ function pick(obj, str) {
     if (typeof str === "string") str = [str];
     let res = {};
     for (let v of str) {
-        for (let k in obj) {
-            if (k.includes(v)) {
+        for (let k of Object.keys(obj)) {
+            if (v === k) {
                 res[k] = obj[k];
             }
         }
@@ -15,8 +15,8 @@ function omit(obj, str) {
     if (typeof str === "string") str = [str];
     let res = {};
     for (let v of str) {
-        for (let k in obj) {
-            if (!k.includes(v)) {
+        for (let k of Object.keys(obj)) {
+            if (v !== k) {
                 res[k] = obj[k];
             }
         }
