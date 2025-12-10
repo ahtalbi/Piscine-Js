@@ -9,20 +9,19 @@ function filterValues(obj, fn) {
 
 function mapValues(obj, fn) {
     let res = {};
-    for (let key in obj) res[k] = fn(obj[key]);
+    for (let key in obj) res[key] = fn(obj[key]);
     return res;
 }
 
-function reduceValues(obj, fn, s) {
-    let res = s;
-    for (let key in obj) {
-        if (obj.hasOwnProperty(key)) res[key] = fn(obj[key], key);
-    }
+function reduceValues(obj, fn) {
+    let res = 0;
+    for (let key in obj) res = fn(res, obj[key]);
     return res;
 }
 
+const nutrients = { carbohydrates: 12, protein: 20, fat: 5 }
 
-onsole.log(filterValues(nutrients, (nutrient) => nutrient <= 12))
+console.log(filterValues(nutrients, (nutrient) => nutrient <= 12))
 // output: { carbohydrates: 12, fat: 5 }
 
 console.log(mapValues(nutrients, (v) => v + 1))
