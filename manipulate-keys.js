@@ -12,13 +12,18 @@ function mapKeys(obj, fn) {
     return res;
 }
 
-function reduceKeys(obj, fn, s = '') {
-    let res = s;
+function reduceKeys(obj, fn, s = "") {
+    let res = s, i = 0;
     for (let key in obj) {
-        if (obj.hasOwnProperty(key)) {
-            res = fn(res, key);
+        if (i < 1) {
+            i++;
+            if (res === "") {
+                res = key;
+                continue;
+            }
         }
-    }
+        res = fn(res, key)
+    };
     return res;
 }
 
