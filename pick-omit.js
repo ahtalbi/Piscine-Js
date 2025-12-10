@@ -3,7 +3,7 @@ function pick(obj, str) {
     let res = {};
     for (let v of str) {
         for (let k in obj) {
-            if (v.includes(k)) {
+            if (v.includes(k) || k.includes(v)) {
                 res[k] = obj[k];
             }
         }
@@ -16,7 +16,7 @@ function omit(obj, str) {
     let res = {};
     for (let v of str) {
         for (let k in obj) {
-            if (!v.includes(k)) {
+            if (!(v.includes(k) || k.includes(v))) {
                 res[k] = obj[k];
             }
         }
