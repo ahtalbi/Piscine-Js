@@ -13,8 +13,15 @@ function mapKeys(obj, fn) {
 }
 
 function reduceKeys(obj, fn) {
-    let res = s;
-    for (let key in obj) res = fn(res, key);
+    let res, i = 0;
+    for (let key in obj) {
+        if (i < 1) {
+            res = key;
+            i++;
+            continue;
+        }
+        res = fn(res, key)
+    };
     return res;
 }
 
