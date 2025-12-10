@@ -13,8 +13,8 @@ function mapValues(obj, fn) {
     return res;
 }
 
-function reduceValues(obj, fn) {
-    let res = 0;
+function reduceValues(obj, fn, s = 0) {
+    let res = s;
     for (let key in obj) res = fn(res, obj[key]);
     return res;
 }
