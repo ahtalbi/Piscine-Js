@@ -12,7 +12,7 @@ function mapKeys(obj, fn) {
     return res;
 }
 
-function reduceKeys(obj, fn, s = "") {
+function reduceKeys(obj, fn) {
     let res = s;
     for (let key in obj) res = fn(res, key);
     return res;
