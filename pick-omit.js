@@ -1,9 +1,11 @@
 function pick(obj, str) {
     if (typeof str === "string") str = [str];
-    const res = {};
-    for (const key of str) {
-        if (key in obj) {
-            res[key] = obj[key];
+    let res = {};
+    for (let v of str) {
+        for (let k in obj) {
+            if (v.includes(k)) {
+                res[k] = obj[k];
+            }
         }
     }
     return res;
@@ -11,10 +13,12 @@ function pick(obj, str) {
 
 function omit(obj, str) {
     if (typeof str === "string") str = [str];
-    const res = {};
-    for (const key of str) {
-        if (!(key in obj)) {
-            res[key] = obj[key];
+    let res = {};
+    for (let v of str) {
+        for (let k in obj) {
+            if (!v.includes(k)) {
+                res[k] = obj[k];
+            }
         }
     }
     return res;
