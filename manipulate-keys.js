@@ -1,18 +1,18 @@
 function filterKeys(obj, fn) {
     let res = {};
-    for (let key in obj) {
-        if (fn(key)) res[key] = v;
+    for (let [key, val] of Object.entries(obj)) {
+        if (fn(key)) res[key] = val;
     }
     return res;
 }
 
-function filterKeys(obj, fn) {
+function mapKeys(obj, fn) {
     let res = {};
     for (let [key, val] of Object.entries(obj)) res[fn(key)] = val;
     return res;
 }
 
-function filterKeys(obj, fn, s = "") {
+function reduceKeys(obj, fn, s = "") {
     let res = s;
     for (let [key] in obj) res = fn(res, key);
     return res;
