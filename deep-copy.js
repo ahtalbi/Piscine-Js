@@ -1,4 +1,4 @@
-function deepCopy(ele, res = (Array.isArray(ele) ? ele : {})) {
+function deepCopy(ele, res = (Array.isArray(ele) ? Array.from({length:ele.length}) : {})) {
     for (let k in ele) {
         let t = Object.prototype.toString.call(ele[k]);
         if (t === "[object Array]") {
