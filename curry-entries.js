@@ -18,7 +18,7 @@ const reduceCurry = (func) => (obj, s = 0) => {
 const filterCurry = (func) => (obj) => {
     let res = {};
     for (let k in obj) {
-        if (func([k, obj[k]])) res[k] += obj[k];
+        if (func([k, obj[k]])) res[k] = obj[k];
     }
     return res;
 };
