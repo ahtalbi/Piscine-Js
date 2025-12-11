@@ -29,6 +29,7 @@ const reduceScore = (obj, start = 0) => {
         return a + v.pilotingScore + v.shootingScore;
     })(obj)(start);
 };
+
 const filterForce = (obj) => {
     return filterCurry(([_, v]) => v.isForceUser && v.shootingScore >= 80)(obj);
 };
