@@ -1,3 +1,3 @@
 function deepCopy(ele) {
-    return structuredClone(ele);   
+    return JSON.parse(JSON.stringify(ele));
 }
