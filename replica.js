@@ -5,9 +5,9 @@ function replica(...objs) {
             for (let k in obj) {
                 if (Object.prototype.toString.call(obj[k]) === "[object Object]") {
                     if (Object.prototype.toString.call(res[k]) === "[object Object]") {
-                        res[k] = { ...res[k],...obj[k] }
+                        res[k] = { ...res[k],...obj[k] };
                     } else {
-                        res[k] = obj[k]
+                        res[k] = obj[k];
                     }
                     rec(obj[k], res[k]);
                 } else {
