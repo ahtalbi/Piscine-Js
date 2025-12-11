@@ -52,7 +52,7 @@ function cartTotal(obj) {
         let res = {};
         for (let key in nutritionDB[k]) res[key] = Number(num.toFixed((nutritionDB[k][key] / 100) * v));    
         return [k, res];
-    }, s = {});
+    });
 }
 
 console.log(totalCalories( { oil: 500, onion: 230, garlic: 220, paprika: 480 }));
