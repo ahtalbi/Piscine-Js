@@ -5,7 +5,7 @@ function replica(...objs) {
             for (let k in obj) {
                 if (Object.prototype.toString.call(obj[k]) === "[object Object]") {
                     if (Object.prototype.toString.call(res[k]) === "[object Object]") {
-                        res[k] = { ...obj[k] }
+                        res[k] = { ...res[k],...obj[k] }
                     } else {
                         res[k] = obj[k]
                     }
@@ -37,7 +37,10 @@ function replica(...objs) {
 
 // console.log(replica({ a: 2 }, { a: [4] }).a, [4]);
 
-console.log(replica({ a: [1, 2, 4] }, { a: { b: [4] } }).a);
+// console.log(replica({ a: [1, 2, 4] }, { a: { b: [4] } }).a);
+
+console.log(replica({ a: { b: 1, c: 2 } }, { a: { c: 23 } }), { a: { b: 1, c: 23 } });
+
 
 // const a = { x: 1, y: { z: 2 } }
 // const b = { y: { w: 3 }, k: [1, 2] }
