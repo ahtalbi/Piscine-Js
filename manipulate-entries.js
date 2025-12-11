@@ -24,20 +24,20 @@ function reduceEntries(obj, fn, s = 0) {
 function totalCalories(obj) {
     let nDB = filterEntries(nutritionDB, ([k, _]) => k in obj);
     let res = 0;
-    for (let [k, _] of Object.entries(nDB)) res += nDB[k].calories/100*obj[k];
+    for (let [k, _] of Object.entries(nDB)) res += res[key] = Number((nDB[k].calories / 100 * obj[k]).toFixed(1));
     return res;
 }
 
 function lowCarbs(obj) {
     return filterEntries(obj, ([k, v]) => {
-        return ((nutritionDB[k].calories / 100) * v) < 50;
+        return ((nutritionDB[k].carbs / 100) * v) < 50;
     });
 }
 
 function cartTotal(obj) {
     return mapEntries(obj, ([k, v]) => {
         let res = {};
-        for (let key in nutritionDB[k]) res[key] = (nutritionDB[k][key] / 100) * v;    
+        for (let key in nutritionDB[k]) res[key] = Number(num.toFixed((nutritionDB[k][key] / 100) * v));    
         return [k, res];
     }, s = {});
 }
