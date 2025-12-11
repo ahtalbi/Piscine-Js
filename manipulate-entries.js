@@ -24,7 +24,7 @@ function reduceEntries(obj, fn, s = 0) {
 function totalCalories(obj) {
     let nDB = filterEntries(nutritionDB, ([k, _]) => k in obj);
     let res = 0;
-    for (let [k, _] of Object.entries(nDB)) res += res[key] = Number((nDB[k].calories / 100 * obj[k]).toFixed(1));
+    for (let [k, _] of Object.entries(nDB)) res += Number((nDB[k].calories / 100 * obj[k]).toFixed(1));
     return res;
 }
 
