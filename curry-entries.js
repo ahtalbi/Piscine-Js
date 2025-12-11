@@ -9,7 +9,7 @@ const mapCurry = (func) => (obj) => {
     return res;
 };
 
-const reduceCurry = (func) => (obj) => (s = 0) => {
+const reduceCurry = (func) => (obj, s = 0) => {
     let res = s;
     for (let k in obj) res = func(res, [k, obj[k]]);
     return res;
