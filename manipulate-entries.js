@@ -39,6 +39,5 @@ function cartTotal(obj) {
         let res = {};
         res[key] = Number(((nutritionDB[k][key] / 100) * v).toFixed(3));
         return [k, res];
-    },);
+    });
 }
-
