@@ -10,6 +10,8 @@ function replica(...objs) {
                         res[k] = { ...obj[k] }
                     }
                     rec(obj[k])
+                } else if (Object.prototype.toString.call(obj[k]) === "[object Array]") {
+                    continue;
                 } else {
                     res[k] = obj[k];
                 }
@@ -34,3 +36,5 @@ console.log(replica({ a: { b: 1 } }, { a: { c: 2 } }, { d: 3 }));
 
 console.log(replica({ x: 1 }, { y: 2 }, { z: 3 })); 
 // { x: 1, y: 2, z: 3 }
+
+console.log(replica({ a: [1, 2, 4] }, { a: { b: [4] } }).a);
