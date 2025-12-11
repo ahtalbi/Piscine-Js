@@ -23,11 +23,11 @@ const filterCurry = (func) => (obj) => {
     return res;
 };
 
-const reduceScore = (obj, start = 0) => {
+const reduceScore = (obj, s = 0) => {
     obj = filterCurry(([_, v]) => v.isForceUser)(obj);
     return reduceCurry((a, [_, v]) =>
         a + (v.pilotingScore + v.shootingScore)
-    )(obj)(start);
+    )(obj, s);
 };
 
 const filterForce = (obj) => {
