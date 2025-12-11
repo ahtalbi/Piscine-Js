@@ -5,7 +5,7 @@ function replica(obj) {
             if (Object.prototype.toString.call(obj[k]) === "[object Object]") {
                 rec(obj[k])
             } else {
-                res[k] = obj[k];
+                res[k] = {...obj[k]};
             }
         }
     }
