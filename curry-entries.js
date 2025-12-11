@@ -24,10 +24,10 @@ const filterCurry = (func) => (obj) => {
 };
 
 const reduceScore = (obj, start = 0) => {
-    return reduceCurry((a, [_, v]) => {
-        if (!v.isForceUser) return a;
-        return a + v.pilotingScore + v.shootingScore;
-    })(obj)(start);
+    obj = filterCurry(([_, v]) => v.isForceUser)(obj);
+    return reduceCurry((a, [_, v]) =>
+        a + (v.pilotingScore + v.shootingScore)
+    )(obj)(start);
 };
 
 const filterForce = (obj) => {
