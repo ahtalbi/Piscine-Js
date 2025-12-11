@@ -37,7 +37,7 @@ function lowCarbs(obj) {
 function cartTotal(obj) {
     return mapEntries(obj, ([k, v]) => {
         let res = {};
-        for (let key in nutritionDB[k]) res[key] = Number(((nutritionDB[k][key] / 100) * v).toFixed(1));    
+        res[key] = Number(((nutritionDB[k][key] / 100) * v).toFixed(3));
         return [k, res];
     },);
 }
