@@ -46,10 +46,6 @@ export function explore() {
 
     const compass = document.createElement("div");
     compass.className = "direction";
-    compass.style.position = "fixed";
-    compass.style.top = "10px";
-    compass.style.right = "10px";
-    compass.style.fontSize = "2rem";
     document.body.appendChild(compass);
 
     let lastY = window.scrollY;
