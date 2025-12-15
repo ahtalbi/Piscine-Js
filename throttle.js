@@ -2,7 +2,7 @@ export function throttle(func, delay) {
     let lt = Date.now() - delay;
     let timeLast;
     let lastArgs;
-    return function(...args) {
+    return function (...args) {
         lastArgs = args;
         clearTimeout(timeLast)
         if (lt < Date.now() - delay) {
@@ -12,7 +12,8 @@ export function throttle(func, delay) {
             timeLast = setTimeout(() => {
                 lt = Date.now();
                 func(...lastArgs);
-            }, delay-(Date.now()-lt));
+                clearTimeout(timeLast)
+            }, delay - (Date.now() - lt));
         }
     }
 }
