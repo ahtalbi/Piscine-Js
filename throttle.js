@@ -2,9 +2,9 @@ function throttle(func, delay) {
   let isTh = false;
   return function (...args) {
     if (isTh) return;
+    func(...args);
     isTh = true;
     setTimeout(() => {
-      func(...args);
       isTh = false;
     }, delay);
   }
