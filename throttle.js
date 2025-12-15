@@ -12,12 +12,14 @@ function throttle(func, delay) {
 
 function opThrottle(func, delay, leading = false, trailing = true) {
   let isTh = false;
+  let lArgs;
   return function (...args) {
     if (isTh) return;
+    lArgs = args;
     isTh = true;
-    if (leading && !trailing) func(...args);
+    if (leading) func(...args);
     setTimeout(() => {
-      if (leading && !trailing) func(...args);
+      if (trailing) func(...lArgs);
       isTh = false;
     }, delay);
   }
