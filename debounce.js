@@ -1,23 +1,18 @@
 export function debounce(func, delay) {
-    let timeLast;
-    return function (...args) {
-        clearTimeout(timeLast);
-        timeLast = setTimeout(() => {
+    let lt;
+    return function(...args) {
+        clearTimeout(lt);
+        lt = setTimeout(() => {
             func(...args);
-        }, delay)
+        }, delay);
     }
 }
 
 export function opDebounce(func, delay, leading = false) {
-    let timeLast, canChange = true;
-    return function (...args) {
-        if (leading && canChange) {
-            func(...args);
-            canChange = false;
-        }
-        clearTimeout(timeLast);
-        timeLast = setTimeout(() => {
-            canChange = true;
-        }, delay)
+    let lt;
+    return function(...args) {
+        clearTimeout(lt);
+        if (leading) func(...args);
+        lt = setTimeout(() => {}, delay);
     }
 }
