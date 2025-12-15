@@ -13,13 +13,15 @@ function throttle(func, delay) {
 function opThrottle(func, delay, { leading = false, trailing = false } = {}) {
   let lt;
   let lArgs;
+  let tryed = false;
   return function (...args) {
     lArgs = args;
-    if (lt) return;
+    if (lt) {tryed = true; return};
     if (leading) func(...args);
     lt = setTimeout(() => {
-      if (trailing) func(...lArgs);
+      if (trailing && tryed) func(...lArgs);
       lt = null;
+      tryed = false;
     }, delay);
   }
 }
