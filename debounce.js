@@ -13,6 +13,8 @@ export function opDebounce(func, delay, leading = false) {
     return function(...args) {
         clearTimeout(lt);
         if (leading) func(...args);
-        lt = setTimeout(() => {}, delay);
+        lt = setTimeout(() => {
+            if (!leading) func(...args)
+        }, delay);
     }
 }
