@@ -14,8 +14,8 @@ function opThrottle(func, delay, leading = false, trailing = true) {
   let isTh = false;
   let lArgs;
   return function (...args) {
-    if (isTh) return;
     lArgs = args;
+    if (isTh) return;
     isTh = true;
     if (leading) func(...args);
     setTimeout(() => {
