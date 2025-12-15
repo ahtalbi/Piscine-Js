@@ -14,7 +14,8 @@ export function opDebounce(func, delay, leading = false) {
         if (leading && !lt) func(...args);
         clearTimeout(lt);
         lt = setTimeout(() => {
-            if (!leading) func(...args)
+            if (!leading) func(...args);
+            lt = null;
         }, delay);
     }
 }
