@@ -23,20 +23,3 @@ function opThrottle(func, delay, {leading = false, trailing = true}) {
     }, delay);
   }
 }
-
-let count = 0;
-function add() { count++; console.log("called", count); }
-
-const throttled = opThrottle(add, 26, { trailing: true });
-
-let calls = 0;
-const interval = setInterval(() => {
-  calls++;
-  throttled();
-  if (calls === 4) clearInterval(interval);
-}, 16);
-
-// Vérifier le résultat après 100ms
-setTimeout(() => {
-  console.log("Total calls:", count);
-}, 100);
