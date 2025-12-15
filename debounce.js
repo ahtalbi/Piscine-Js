@@ -8,10 +8,10 @@ function debounce(func, delay) {
     }
 }
 
-function ondebounce(func, delay, loading = false) {
+function onDebounce(func, delay, leading = false) {
     let timeLast, canChange = true;
     return function (...args) {
-        if (loading && canChange) {
+        if (leading && canChange) {
             func(...args);
             canChange = false;
         }
