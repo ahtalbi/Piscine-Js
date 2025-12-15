@@ -10,7 +10,7 @@ function throttle(func, delay) {
   }
 }
 
-function opThrottle(func, delay, {leading = false, trailing = false}) {
+function opThrottle(func, delay, { leading = false, trailing = false } = {}) {
   let lt;
   let lArgs;
   return function (...args) {
@@ -23,3 +23,4 @@ function opThrottle(func, delay, {leading = false, trailing = false}) {
     }, delay);
   }
 }
+
