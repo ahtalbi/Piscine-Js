@@ -11,16 +11,16 @@ function throttle(func, delay) {
 }
 
 function opThrottle(func, delay, leading = false, trailing = true) {
-  let isTh = false;
+  let lt;
   let lArgs;
   return function (...args) {
     lArgs = args;
-    if (isTh) return;
+    if (lt) return;
     isTh = true;
     if (leading) func(...args);
-    setTimeout(() => {
+    lt = setTimeout(() => {
       if (trailing) func(...lArgs);
-      isTh = false;
+      lt = null;
     }, delay);
   }
 }
