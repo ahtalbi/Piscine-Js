@@ -1,4 +1,4 @@
-function debounce(func, delay) {
+export function debounce(func, delay) {
     let timeLast;
     return function (...args) {
         clearTimeout(timeLast);
@@ -8,7 +8,7 @@ function debounce(func, delay) {
     }
 }
 
-function onDebounce(func, delay, leading = false) {
+export function opDebounce(func, delay, leading = false) {
     let timeLast, canChange = true;
     return function (...args) {
         if (leading && canChange) {
