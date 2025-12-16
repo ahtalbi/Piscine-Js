@@ -1,6 +1,6 @@
 function retry(count, callback) {
-    let c = 0;
     return async function (...args) {
+        let c = 0;
         while (true) {
             try {
                 return await callback(...args);
@@ -11,16 +11,17 @@ function retry(count, callback) {
                 }
             }
         }
-    }
+    };
 }
+
 
 function timeout(delay, callback) {
     return async function (...args) {
-        Promise.race([
-            await callback(...args),
+        return Promise.race([
+            callback(...args),
             new Promise((_, reject) =>
                 setTimeout(() => reject(new Error('timeout')), delay)
             )
         ]);
-    }
+    };
 }
