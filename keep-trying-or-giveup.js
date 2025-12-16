@@ -4,10 +4,10 @@ function retry(count, callback) {
         while (true) {
             try {
                 return await callback(...args);
-            } catch (_) {
+            } catch (e) {
                 c++;
                 if (c > count) {
-                    throw new Error("Retry limit reached");
+                    throw e; 
                 }
             }
         }
