@@ -9,11 +9,8 @@ function race(arr) {
 }
 
 function some(arr, count) {
-    if (!arr.length) {
+    if (!arr.length || count === 0) {
         return Promise.resolve([]);
-    }
-    if (count === 0) {
-        return Promise.resolve(undefined);
     }
 
     return new Promise((resolve, reject) => {
