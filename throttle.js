@@ -10,32 +10,22 @@ function throttle(func, delay) {
   }
 }
 
-function opThrottle(func, delay, { leading = false, trailing = false } = {}) {
-  let lt = null;
-  let lArgs = null;
-  let tried = false;
-
-  return function (...args) {
-    lArgs = args;
-
-    if (!lt) {
-      if (leading) {
-        func(...lArgs);
-        lArgs = null;
-      } else {
-        tried = true;
-      }
-
-      lt = setTimeout(() => {
-        if (trailing && (tried || lArgs)) {
-          func(...lArgs || []);
+const opThrottle = (func, delay, { leading = false, trailing = false } = {}) => {
+    let lt = null;
+    let lArgs = null;
+    return (...args) => {
+        lArgs = args
+        if (!lt) {
+            if (leading) {
+                func(...args)
+            }
+            lt = setTimeout(() => {
+                if (trailing && !leading) {
+                    func(...lArgs)
+                }
+                lt = null
+                lArgs = null
+            }, delay)
         }
-        lt = null;
-        lArgs = null;
-        tried = false;
-      }, delay);
-    } else {
-      tried = true;
     }
-  };
 }
