@@ -16,7 +16,7 @@ function some(arr, count) {
     return new Promise((resolve, reject) => {
         let res = [];
         let left = count;
-        array.forEach((item) => {
+        arr.forEach((item) => {
             if (item instanceof Promise) {
                 item.then((val) => {
                     res.push(val);
