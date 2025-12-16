@@ -11,21 +11,21 @@ function throttle(func, delay) {
 }
 
 const opThrottle = (func, delay, { leading = false, trailing = false } = {}) => {
-    let lt = null;
-    let lArgs = null;
-    return (...args) => {
-        lArgs = args
-        if (!lt) {
-            if (leading) {
-                func(...args)
-            }
-            lt = setTimeout(() => {
-                if (trailing && !leading) {
-                    func(...lArgs)
-                }
-                lt = null
-                lArgs = null
-            }, delay)
+  let lt = null;
+  let lArgs = null;
+  return (...args) => {
+    lArgs = args;
+    if (!lt) {
+      if (leading) {
+        func(...args)
+      }
+      lt = setTimeout(() => {
+        if (trailing && !leading) {
+          func(...lArgs);
         }
+        lt = null
+        lArgs = null
+      }, delay)
     }
+  }
 }
