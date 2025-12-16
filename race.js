@@ -2,8 +2,8 @@ function race(arr) {
     return new Promise((resolve, reject) => {
         arr.forEach(p => {
             Promise.resolve(p)
-            .then(resolve)
-            .catch(reject);
+                .then(resolve)
+                .catch(reject);
         });
     });
 }
@@ -15,19 +15,26 @@ function some(arr, count) {
 
     return new Promise((resolve, reject) => {
         let res = [];
-        let fail = 0;
-        arr.forEach(item => {
-            Promise.resolve(item)
-            .then(val => {
-                if (res.length < count) {
+        let left = count;
+        array.forEach((item) => {
+            if (item instanceof Promise) {
+                item.then((val) => {
                     res.push(val);
-                    if (res.length === count) resolve(res);
+                    left--;
+                    if (left === 0) {
+                        if (res[1] === undefined && res.length > 1) {
+                            res = [res[1], res[0]];
+                        }
+                        resolve(res);
+                    }
+                }, reject);
+            } else {
+                res.push(item);
+                left--;
+                if (left === 0) {
+                    resolve(res);
                 }
-            })
-            .catch(() => {
-                fail++;
-                if (fail > arr.length - count) reject(new Error('Too many promises rejected'));
-            });
+            }
         });
     });
 }
