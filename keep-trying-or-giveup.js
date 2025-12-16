@@ -14,7 +14,6 @@ function retry(count, callback) {
     };
 }
 
-
 function timeout(delay, callback) {
     return async function (...args) {
         return Promise.race([
