@@ -1,6 +1,6 @@
-async function queryServers(serverName, query) {
-    const m = `/${serverName}?q=${query}`;
-    const b = `/${serverName}_backup?q=${query}`;
+async function queryServers(serverName, q) {
+    const m = `/${serverName}?q=${q}`;
+    const b = `/${serverName}_backup?q=${q}`;
     return Promise.race([getJSON(m), getJSON(b)]);
 }
 
