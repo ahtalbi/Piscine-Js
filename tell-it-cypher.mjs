@@ -1,28 +1,28 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { Buffer } from 'node:buffer';
 
-const file = process.argv[2];
-const mode = process.argv[3];
-const newName = process.argv[4];
+let file = process.argv[2];
+let mode = process.argv[3];
+let newName = process.argv[4];
 
 if (file && mode) {
-    const data = await readFile(file);
+    let data = await readFile(file);
 
     if (mode === 'encode') {
-        const result = data.toString('base64');
-        let outputName = 'cypher.txt';
+        let res = data.toString('base64');
+        let out = 'cypher.txt';
         if (newName) {
-            outputName = newName;
+            out = newName;
         }
-        await writeFile(outputName, result);
+        await writeFile(out, res);
     }
 
     if (mode === 'decode') {
-        const result = Buffer.from(data.toString(), 'base64');
-        let outputName = 'clear.txt';
+        let res = Buffer.from(data.toString(), 'base64');
+        let out = 'clear.txt';
         if (newName) {
-            outputName = newName;
+            out = newName;
         }
-        await writeFile(outputName, result);
+        await writeFile(out, res);
     }
 }
