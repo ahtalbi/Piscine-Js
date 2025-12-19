@@ -14,7 +14,7 @@ async function main() {
             const content = await readFile(filePath, 'utf8');
             const data = JSON.parse(content);
             
-            if (data.answer === 'YES') {
+            if (data.answer === 'yes') {
                 res.push(`${data.lastname} ${data.firstname}`);
             }
         }
