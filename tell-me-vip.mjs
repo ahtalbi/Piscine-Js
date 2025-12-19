@@ -3,34 +3,40 @@ import path from 'node:path';
 
 async function main() {
     try {
-        const dir = process.argv[2];
-        if (!dir) return;
+        const directory = process.argv[2];
+        if (!directory) return;
 
-        const files = await readdir(dir);
-        let res = [];
+        const files = await readdir(directory);
+        let arr1 = [];
 
-        for (const fileName of files) {
-            if (path.extname(fileName) !== '.json') {
-                continue;
-            }
-            const filePath = path.join(dir, fileName);
-            const content = await readFile(filePath, 'utf8');
-            const data = JSON.parse(content);
+        for (const file of files) {
+            if (!/\.json$/i.test(file)) continue;
+
+            const filePath = path.join(directory, file);
+            const contents = await readFile(filePath, 'utf8');
+            const obj = JSON.parse(contents);
+
+            if (String(obj.answer || "").toLowerCase() !== "yes") continue;
+
+            const temp = file.split('.')[0];
+            const temp1 = temp.split('_');
+            const fullName = `${temp1[1]} ${temp1[0]}`;
             
-            if (data.answer === 'YES') {
-                res.push(`${data.lastname} ${data.firstname}`);
-            }
+            arr1.push(fullName);
         }
 
-        res.sort();
+        arr1.sort((a, b) => a.localeCompare(b));
 
-        const output = res.length > 0 
-            ? res.map((name, index) => `${index + 1}. ${name}`).join('\n') + '\n' 
-            : '';
+        let res = '';
+        for (let i = 0; i < arr1.length; i++) {
+            res += `${i + 1}. ${arr1[i]}`;
+            if (i !== arr1.length - 1) res += '\n';
+        }
 
-        await writeFile('vip.txt', output, 'utf8');
+        await writeFile('vip.txt', res);
+
     } catch (err) {
-        console.error("Error:", err.message);
+        console.log("Error: ", err.message);   
     }
 }
 
