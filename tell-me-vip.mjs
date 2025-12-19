@@ -10,11 +10,14 @@ async function main() {
         let res = [];
 
         for (const fileName of files) {
+            if (path.extname(fileName) !== '.json') {
+                continue;
+            }
             const filePath = path.join(dir, fileName);
             const content = await readFile(filePath, 'utf8');
             const data = JSON.parse(content);
             
-            if (data.answer === 'yes') {
+            if (data.answer === 'YES') {
                 res.push(`${data.lastname} ${data.firstname}`);
             }
         }
